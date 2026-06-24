@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "inverter-sim"
+version = "1.0.0"
+description = "Single-phase DC-AC inverter simulation suite — H-Bridge, interleaved boost, LCL filter, PR/PI/dq-SOGI control, thermal modeling, optimization"
+readme = "README.md"
+license = {text = "MIT"}
+keywords = ["power-electronics", "inverter", "simulation", "control", "sogi", "lcl-filter"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.20",
+    "scipy>=1.7",
+    "matplotlib>=3.4",
+]
+
+[project.optional-dependencies]
+streamlit = ["streamlit>=1.28"]
+
+[project.urls]
+Repository = "https://github.com/YOUR_USERNAME/inverter-sim"
+
+[project.scripts]
+inverter-sim-v1 = "v1_transformer_lc_prpi:main"
+inverter-sim-v2 = "v2_boost_3ctrl_comparison:main"
+inverter-sim-v3 = "v3_lcl_multiresonant_sweep:main"
+inverter-sim-prod = "v4_production_3stage_opt:main"
+# Streamlit app: streamlit run app.py
+
+[tool.setuptools]
+py-modules = [
+    "v1_transformer_lc_prpi",
+    "v2_boost_3ctrl_comparison",
+    "v3_lcl_multiresonant_sweep",
+    "v4_production_3stage_opt",
+    "app",
+]
